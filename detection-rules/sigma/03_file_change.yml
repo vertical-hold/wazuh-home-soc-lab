@@ -1,0 +1,21 @@
+title: Home SOC Lab - Important File Changed
+id: 7d335a67-b552-415d-98a5-f66b6520d39d
+status: experimental
+description: Finds a change to an existing file in the protected lab folder. Matches Wazuh rule 100120.
+references:
+  - https://attack.mitre.org/techniques/T1565/001/
+author: Home SOC Lab
+date: 2026-12-26
+tags:
+  - attack.impact
+  - attack.t1565.001
+logsource:
+  product: linux
+  category: file_change
+detection:
+  selection:
+    TargetFilename|startswith: '/lab/important-files/'
+  condition: selection
+falsepositives:
+  - Approved changes made by an authorized person
+level: high

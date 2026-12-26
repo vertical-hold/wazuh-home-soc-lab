@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-26T18:45:58.650+0000",
+  "rule": {
+    "level": 10,
+    "description": "Home SOC Lab: Important file was changed: /lab/important-files/payroll.txt",
+    "id": "100120",
+    "mitre": {
+      "id": [
+        "T1565.001"
+      ],
+      "tactic": [
+        "Impact"
+      ],
+      "technique": [
+        "Stored Data Manipulation"
+      ]
+    },
+    "firedtimes": 1,
+    "mail": false,
+    "groups": [
+      "home_soc_lab",
+      "syscheck",
+      "file_change"
+    ]
+  },
+  "agent": {
+    "id": "001",
+    "name": "linux-endpoint",
+    "ip": "REDACTED_PRIVATE_IP"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "id": "1798310758.4930",
+  "full_log": "File '/lab/important-files/payroll.txt' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '38' to '74'\nOld modification time was: '1798310743', now it is '1798310758'\nOld md5sum was: '51483dffc54cc3fb5098f6686570413f'\nNew md5sum is : 'ec61c6f20e06a11c5f39dfaeb0903405'\nOld sha1sum was: '4cc48154bfd985a5e2fd816cd57fb390a9fb71a2'\nNew sha1sum is : '1390991eeefb0b28d5921b2111c514d178a179cb'\nOld sha256sum was: 'c35ad8a213e86c88c11fa0063eb6c2011cca699bb7a48988272dfc039f1b8479'\nNew sha256sum is : '18a6c74da181b79f86dae75a54acf0c06a94fd7659e69fa9374f8fd6e86bfe8d'\n",
+  "syscheck": {
+    "path": "/lab/important-files/payroll.txt",
+    "mode": "realtime",
+    "size_before": "38",
+    "size_after": "74",
+    "perm_after": "rw-r--r--",
+    "uid_after": "0",
+    "gid_after": "0",
+    "md5_before": "51483dffc54cc3fb5098f6686570413f",
+    "md5_after": "ec61c6f20e06a11c5f39dfaeb0903405",
+    "sha1_before": "4cc48154bfd985a5e2fd816cd57fb390a9fb71a2",
+    "sha1_after": "1390991eeefb0b28d5921b2111c514d178a179cb",
+    "sha256_before": "c35ad8a213e86c88c11fa0063eb6c2011cca699bb7a48988272dfc039f1b8479",
+    "sha256_after": "18a6c74da181b79f86dae75a54acf0c06a94fd7659e69fa9374f8fd6e86bfe8d",
+    "uname_after": "root",
+    "gname_after": "root",
+    "mtime_before": "2026-12-26T18:45:43",
+    "mtime_after": "2026-12-26T18:45:58",
+    "inode_after": 136208,
+    "diff": "1a2\n> Employee: Fake Person, Salary: 9999\n",
+    "changed_attributes": [
+      "size",
+      "mtime",
+      "md5",
+      "sha1",
+      "sha256"
+    ],
+    "event": "modified"
+  },
+  "decoder": {
+    "name": "syscheck_integrity_changed"
+  },
+  "location": "syscheck"
+}

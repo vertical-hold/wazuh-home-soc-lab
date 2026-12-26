@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-26T18:39:19.478+0000",
+  "rule": {
+    "level": 12,
+    "description": "Home SOC Lab: Base64-encoded command decoded and sent to a shell",
+    "id": "100110",
+    "mitre": {
+      "id": [
+        "T1059.004",
+        "T1027"
+      ],
+      "tactic": [
+        "Execution",
+        "Defense Evasion"
+      ],
+      "technique": [
+        "Unix Shell",
+        "Obfuscated Files or Information"
+      ]
+    },
+    "firedtimes": 1,
+    "mail": true,
+    "groups": [
+      "home_soc_lab",
+      "command_execution"
+    ]
+  },
+  "agent": {
+    "id": "001",
+    "name": "linux-endpoint",
+    "ip": "REDACTED_PRIVATE_IP"
+  },
+  "manager": {
+    "name": "wazuh.manager"
+  },
+  "id": "1798310359.3864",
+  "full_log": "Dec 26 18:39:17 linux-endpoint lab-shell: user=student command=\"echo ZWNobyAiSGVsbG8gZnJvbSB0aGUgSG9tZSBTT0MgTGFiIg== | base64 -d | bash\"",
+  "predecoder": {
+    "program_name": "lab-shell",
+    "timestamp": "Dec 26 18:39:17",
+    "hostname": "linux-endpoint"
+  },
+  "decoder": {},
+  "location": "/lab/logs/commands.log"
+}

@@ -1,0 +1,23 @@
+title: Home SOC Lab - Base64 Command Sent to a Shell
+id: ca344cb7-0df9-4b9d-b383-5a80355d821a
+status: experimental
+description: Finds a Base64-encoded command that is decoded and sent straight to a shell. Matches Wazuh rule 100110.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1027/
+author: Home SOC Lab
+date: 2026-12-26
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.t1027
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|re: '(?i)base64\s+(-d|--decode)\s*\|\s*(ba)?sh\b'
+  condition: selection
+falsepositives:
+  - Administrator or installer scripts that use Base64
+level: high

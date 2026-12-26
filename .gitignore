@@ -1,0 +1,4 @@
+# Private keys and certificates: never upload these
+wazuh-docker/config/wazuh_indexer_ssl_certs/
+*.pem
+*.key

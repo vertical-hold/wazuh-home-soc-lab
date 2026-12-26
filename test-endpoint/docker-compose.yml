@@ -1,0 +1,25 @@
+# Safe practice computer for the Wazuh Home SOC Lab
+services:
+  linux-endpoint:
+    image: wazuh/wazuh-agent:4.14.12
+    hostname: linux-endpoint
+    restart: unless-stopped
+    entrypoint: ["/bin/bash", "-c", "mkdir -p /lab/important-files /lab/logs && touch /lab/logs/auth.log /lab/logs/commands.log && exec /init"]
+    environment:
+      - WAZUH_MANAGER_SERVER=wazuh.manager
+      - WAZUH_AGENT_NAME=linux-endpoint
+    volumes:
+      - ./config/ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
+      - endpoint_etc:/var/ossec/etc
+      - endpoint_lab:/lab
+    networks:
+      - wazuh-lab
+
+volumes:
+  endpoint_etc:
+  endpoint_lab:
+
+networks:
+  wazuh-lab:
+    name: wazuh-docker_default
+    external: true

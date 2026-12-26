@@ -1,0 +1,38 @@
+<!-- Custom detection rules for the Wazuh Home SOC Lab -->
+<group name="home_soc_lab,">
+
+  <!-- Rule 1: Password guessing (MITRE ATT&CK T1110.001) -->
+  <rule id="100100" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>Home SOC Lab: Possible SSH password guessing from $(srcip)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,brute_force,</group>
+  </rule>
+
+  <!-- Rule 2: Hidden command sent to a shell (MITRE ATT&CK T1059.004 and T1027) -->
+  <rule id="100110" level="12">
+    <program_name>^lab-shell$</program_name>
+    <regex type="pcre2">(?i)base64\s+(-d|--decode)\s*\|\s*(ba)?sh\b</regex>
+    <description>Home SOC Lab: Base64-encoded command decoded and sent to a shell</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1027</id>
+    </mitre>
+    <group>command_execution,</group>
+  </rule>
+
+  <!-- Rule 3: Important file changed (MITRE ATT&CK T1565.001) -->
+  <rule id="100120" level="10">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/lab/important-files/</field>
+    <description>Home SOC Lab: Important file was changed: $(file)</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>syscheck,file_change,</group>
+  </rule>
+
+</group>
